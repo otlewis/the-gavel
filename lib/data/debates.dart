@@ -114,6 +114,8 @@ class Debate {
   }
 }
 
+typedef ArenaInvite = ({String id, String roomId, String inviter, bool moderator, String topic});
+
 class Invite {
   final String id;
   final String debateId;
@@ -157,6 +159,7 @@ class Debates {
       ..onPostgresChanges(event: PostgresChangeEvent.all, schema: 'public', table: 'gavel_debates', callback: bump)
       ..onPostgresChanges(event: PostgresChangeEvent.all, schema: 'public', table: 'gavel_seats', callback: bump)
       ..onPostgresChanges(event: PostgresChangeEvent.all, schema: 'public', table: 'gavel_invites', callback: bump)
+      ..onPostgresChanges(event: PostgresChangeEvent.all, schema: 'public', table: 'arena_invites', callback: bump)
       ..subscribe();
   }
 
@@ -235,6 +238,35 @@ class Debates {
       _db.rpc('gavel_invite', params: {'debate': debate, 'person': person, 'role': role.name});
   Future<void> answerInvite(String invite, bool accept) =>
       _db.rpc('gavel_answer_invite', params: {'invite': invite, 'accept': accept});
+
+  /// Invitations to moderate or judge a room that is open in The Arena right
+  /// now, sent to you from there and not yet answered.
+  Future<List<ArenaInvite>> arenaInvites() async {
+    final me = Profiles.instance.me;
+    if (me == null) return [];
+    final rows = await _db
+        .from('arena_invites')
+        .select('id, room_id, inviter, role, arena_rooms!inner(topic, status)')
+        .eq('invitee', me)
+        .eq('status', 'pending')
+        .inFilter('arena_rooms.status', ['waiting', 'live', 'judging'])
+        .order('created_at', ascending: false);
+    await Profiles.instance.load([for (final r in rows) r['inviter'] as String]);
+    return [
+      for (final r in rows)
+        (
+          id: r['id'] as String,
+          roomId: r['room_id'] as String,
+          inviter: r['inviter'] as String,
+          moderator: r['role'] == 'moderator',
+          topic: (r['arena_rooms'] as Map?)?['topic'] as String? ?? '',
+        ),
+    ];
+  }
+
+  /// Accepting takes the seat in the Arena room (if it's still free).
+  Future<void> answerArenaInvite(String invite, bool accept) =>
+      _db.rpc('respond_arena_invite', params: {'invite_id': invite, 'accept': accept});
 
   /// Invites to you and from you (the database shows no others).
   Future<List<Invite>> invites() async {

@@ -30,6 +30,7 @@ class GavelAlerts extends StatefulWidget {
 class _GavelAlertsState extends State<GavelAlerts> with WidgetsBindingObserver {
   final _shownInvites = <String>{};
   final _shownStarts = <String>{};
+  final _shownArena = <String>{};
   bool _showing = false;
   bool _checking = false;
 
@@ -69,6 +70,11 @@ class _GavelAlertsState extends State<GavelAlerts> with WidgetsBindingObserver {
         await Profiles.instance.load([i.inviter]);
         if (!mounted) return;
         await _invited(i, d);
+      }
+      for (final i in await Debates.instance.arenaInvites()) {
+        if (!_shownArena.add(i.id)) continue;
+        if (!mounted) return;
+        await _invitedToArena(i);
       }
       for (final d in debates) {
         final mine = d.host == me || d.seatOf(me) != null;
@@ -132,6 +138,44 @@ class _GavelAlertsState extends State<GavelAlerts> with WidgetsBindingObserver {
     try {
       await Debates.instance.answerInvite(i.id, answer);
       if (mounted) toast(context, answer ? "You're in. Its channel is in your list." : 'Invite declined');
+    } catch (e) {
+      if (mounted) toast(context, errorText(e), good: false);
+    }
+  }
+
+  /// Someone in a room in The Arena wants you there now, to moderate or judge.
+  Future<void> _invitedToArena(ArenaInvite i) async {
+    final verb = i.moderator ? 'moderate' : 'judge';
+    final answer = await _alert<bool?>(
+      kicker: 'Wanted in The Arena now',
+      title: '${Profiles.instance.nameOf(i.inviter)} is asking you to $verb',
+      text: '“${i.topic}”\nThe room is open in The Arena. Accept to take the seat, then open The Arena to go in.',
+      actions: [
+        Btn('Later', kind: BtnKind.ghost, onTap: () => Navigator.pop(context)),
+        Btn('Decline', kind: BtnKind.secondary, onTap: () => Navigator.pop(context, false)),
+        Btn('Accept', onTap: () => Navigator.pop(context, true)),
+      ],
+    );
+    if (answer == null || !mounted) return;
+    try {
+      await Debates.instance.answerArenaInvite(i.id, answer);
+      if (!mounted) return;
+      if (!answer) return toast(context, 'Invite declined');
+      final go = await _alert<bool>(
+        kicker: 'You have the seat',
+        title: 'Open The Arena to go in',
+        text: 'You’re seated to $verb “${i.topic}”. The room is waiting for you in The Arena.',
+        actions: [
+          Btn('Not now', kind: BtnKind.ghost, onTap: () => Navigator.pop(context, false)),
+          Btn('Go to The Arena', onTap: () => Navigator.pop(context, true)),
+        ],
+      );
+      if (go == true) {
+        await launchUrl(
+          Uri.parse(Platform.isIOS ? arenaAppStoreUrl : arenaPlayStoreUrl),
+          mode: LaunchMode.externalApplication,
+        );
+      }
     } catch (e) {
       if (mounted) toast(context, errorText(e), good: false);
     }
