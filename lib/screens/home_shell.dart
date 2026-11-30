@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/debates.dart';
 import '../theme.dart';
+import '../widgets/alerts.dart';
 import 'board_screen.dart';
 import 'channels_screen.dart';
 import 'create_screen.dart';
@@ -33,7 +34,9 @@ class _HomeShellState extends State<HomeShell> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) => GavelAlerts(child: _shell(context));
+
+  Widget _shell(BuildContext context) => Scaffold(
     body: DecoratedBox(
       decoration: const BoxDecoration(color: P.bg),
       child: SafeArea(
