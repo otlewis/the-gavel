@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 
 import '../data/people.dart';
+import '../data/profiles.dart';
 import '../theme.dart';
 import 'paper.dart';
 
-/// Your own sign-up as a moderator or judge, and when you're free. Shown on
-/// the People tab and on your profile; both stay in step through [changes].
+/// Your own community roles and when you're free. Shown on the People tab
+/// and on your profile; both stay in step through [changes].
 class MyHelp {
   MyHelp._();
   static final instance = MyHelp._();
 
-  Map<String, bool> roles = {};
+  Map<CommunityRole, RoleDetails> roles = {};
   List<String> slots = [];
   bool loaded = false;
   final changes = ValueNotifier(0);
@@ -18,17 +19,11 @@ class MyHelp {
   bool get listed => roles.isNotEmpty;
 
   Future<void> load() async {
-    final (r, s) = await (People.instance.myRoles(), People.instance.mySlots()).wait;
+    final (r, s) = await (People.instance.signedUp(), People.instance.slotsOf(Profiles.instance.me!)).wait;
     roles = r;
     slots = s;
     loaded = true;
     changes.value++;
-  }
-
-  Future<void> toggleRole(String role) async {
-    final on = !roles.containsKey(role);
-    await People.instance.setRole(role, on);
-    await load();
   }
 
   Future<void> toggleSlot(String slot) async {
@@ -45,28 +40,7 @@ class MyHelp {
   }
 }
 
-class RoleChips extends StatelessWidget {
-  const RoleChips({super.key});
-
-  @override
-  Widget build(BuildContext context) => ValueListenableBuilder(
-    valueListenable: MyHelp.instance.changes,
-    builder: (context, _, _) => Wrap(
-      spacing: 6,
-      runSpacing: 6,
-      children: [
-        for (final (role, label) in const [('moderator', 'Moderate'), ('judge', 'Judge')])
-          PillChip(
-            label,
-            check: true,
-            on: MyHelp.instance.roles.containsKey(role),
-            onTap: () => _try(context, () => MyHelp.instance.toggleRole(role)),
-          ),
-      ],
-    ),
-  );
-}
-
+/// "When are you free?": the times a moderator or judge can be asked for.
 class SlotChips extends StatelessWidget {
   const SlotChips({super.key});
 
@@ -82,19 +56,17 @@ class SlotChips extends StatelessWidget {
             slot,
             size: 12,
             on: MyHelp.instance.slots.contains(slot),
-            onTap: () => _try(context, () => MyHelp.instance.toggleSlot(slot)),
+            onTap: () async {
+              try {
+                await MyHelp.instance.toggleSlot(slot);
+              } catch (e) {
+                if (context.mounted) toast(context, errorText(e), good: false);
+              }
+            },
           ),
       ],
     ),
   );
-}
-
-Future<void> _try(BuildContext context, Future<void> Function() work) async {
-  try {
-    await work();
-  } catch (e) {
-    if (context.mounted) toast(context, errorText(e), good: false);
-  }
 }
 
 /// A grey uppercase section name.

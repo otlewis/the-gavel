@@ -4,6 +4,10 @@ import 'package:flutter/widgets.dart';
 /// two font files in assets/fonts. Add a line here to use another.
 
 abstract final class PhosphorIconsRegular {
+  static const shieldCheck = IconData(0xe40c, fontFamily: 'PhosphorRegular', matchTextDirection: true);
+  static const magnifyingGlass = IconData(0xe30c, fontFamily: 'PhosphorRegular', matchTextDirection: true);
+  static const pencilSimple = IconData(0xe3b4, fontFamily: 'PhosphorRegular', matchTextDirection: true);
+  static const chatsCircle = IconData(0xe17e, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const armchair = IconData(0xe012, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const arrowSquareOut = IconData(0xe5de, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const broadcast = IconData(0xe0f2, fontFamily: 'PhosphorRegular', matchTextDirection: true);

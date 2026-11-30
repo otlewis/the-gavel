@@ -6,6 +6,7 @@ import '../data/debates.dart';
 import '../data/profiles.dart';
 import '../theme.dart';
 import '../widgets/paper.dart';
+import '../widgets/role_cards.dart';
 import '../widgets/sign_up_chips.dart';
 import 'channel_screen.dart';
 import '../widgets/icons.dart';
@@ -175,21 +176,7 @@ class _MeScreenState extends State<MeScreen> {
                       style: body(12, color: P.n500),
                     ),
                     const SizedBox(height: 20),
-                    const SectionName('I can'),
-                    const SizedBox(height: 8),
-                    const RoleChips(),
-                    ValueListenableBuilder(
-                      valueListenable: MyHelp.instance.changes,
-                      builder: (context, _, _) => MyHelp.instance.listed
-                          ? const Padding(
-                              padding: EdgeInsets.only(top: 20),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [SectionName('Availability'), SizedBox(height: 8), SlotChips()],
-                              ),
-                            )
-                          : const SizedBox.shrink(),
-                    ),
+                    const CommunitySection(),
                     if (_invites.isNotEmpty) ...[
                       const SizedBox(height: 20),
                       const SectionName('Invitations'),

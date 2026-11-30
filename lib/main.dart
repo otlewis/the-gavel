@@ -4,7 +4,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'config.dart';
 import 'data/debates.dart';
-import 'data/people.dart';
 import 'data/profiles.dart';
 import 'data/safety.dart';
 import 'screens/auth_screen.dart';
@@ -63,11 +62,6 @@ class _AgeGateState extends State<_AgeGate> {
 
   Future<String?> _load() async {
     final group = await Safety.instance.load();
-    // The roles ticked while signing up, saved now that there's a session.
-    final wanted = AuthScreen.takePendingRoles();
-    for (final role in wanted) {
-      await People.instance.setRole(role, true).catchError((Object e) => debugPrint('pending role: $e'));
-    }
     return group;
   }
 

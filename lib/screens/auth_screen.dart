@@ -17,16 +17,6 @@ enum _Mode { signIn, signUp, forgot, sent }
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key});
 
-  static final _pendingRoles = <String>{};
-
-  /// The roles someone ticked while signing up, handed over once (they can
-  /// only be saved after the account has a session).
-  static Set<String> takePendingRoles() {
-    final roles = {..._pendingRoles};
-    _pendingRoles.clear();
-    return roles;
-  }
-
   @override
   State<AuthScreen> createState() => _AuthScreenState();
 }
@@ -40,7 +30,6 @@ class _AuthScreenState extends State<AuthScreen> {
   var _tried = false;
   var _busy = false;
   DateTime? _birth;
-  final _roles = {'debate'};
 
   GoTrueClient get _auth => Supabase.instance.client.auth;
 
@@ -91,9 +80,6 @@ class _AuthScreenState extends State<AuthScreen> {
         if (mounted) toast(context, "That name isn't allowed. Choose another.", good: false);
         return;
       }
-      AuthScreen._pendingRoles
-        ..clear()
-        ..addAll(_roles.where((r) => r != 'debate').map((r) => r == 'mod' ? 'moderator' : 'judge'));
       final res = await _auth.signUp(
         email: _email.text.trim(),
         password: _password.text,
@@ -236,7 +222,10 @@ class _AuthScreenState extends State<AuthScreen> {
       const SizedBox(height: 14),
       Text('Create your account', style: heading(25)),
       const SizedBox(height: 4),
-      Text('Join debates, or sign up to moderate and judge them.', style: body(14, color: P.n400)),
+      Text(
+        'Join debates. Once you’re in, you can sign up to moderate or judge under People.',
+        style: body(14, color: P.n400),
+      ),
       const SizedBox(height: 14),
       Field(
         'Name',
@@ -270,23 +259,6 @@ class _AuthScreenState extends State<AuthScreen> {
               _tried && _birthBad,
               _birth == null ? 'Enter your date of birth.' : 'You need to be 13 or older to join.',
             ),
-          ],
-        ),
-      ),
-      const SizedBox(height: 14),
-      Field(
-        'I want to',
-        child: Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [
-            for (final (key, label) in const [('debate', 'Debate'), ('mod', 'Moderate'), ('judge', 'Judge')])
-              PillChip(
-                label,
-                check: true,
-                on: _roles.contains(key),
-                onTap: () => setState(() => _roles.contains(key) ? _roles.remove(key) : _roles.add(key)),
-              ),
           ],
         ),
       ),

@@ -392,6 +392,40 @@ class SurfaceCard extends StatelessWidget {
   );
 }
 
+/// The on/off switch: an outlined track with a round knob.
+class PaperSwitch extends StatelessWidget {
+  final bool value;
+  final String label;
+  final ValueChanged<bool> onChanged;
+  const PaperSwitch({super.key, required this.value, required this.label, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    toggled: value,
+    label: label,
+    child: GestureDetector(
+      onTap: () => onChanged(!value),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 150),
+        width: 46,
+        height: 28,
+        padding: const EdgeInsets.all(2),
+        alignment: value ? Alignment.centerRight : Alignment.centerLeft,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: value ? P.accent : P.divider),
+          color: value ? P.a900 : Colors.transparent,
+        ),
+        child: Container(
+          width: 22,
+          height: 22,
+          decoration: BoxDecoration(shape: BoxShape.circle, color: value ? P.accent : P.n600),
+        ),
+      ),
+    ),
+  );
+}
+
 /// A labelled form field.
 class Field extends StatelessWidget {
   final String label;
