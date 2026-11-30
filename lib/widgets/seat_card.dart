@@ -68,7 +68,7 @@ class _SeatCardState extends State<SeatCard> {
             Padding(
               padding: const EdgeInsets.only(right: 6),
               child: Btn(
-                'The room is open · go to The Arena',
+                'The room is open · take your seat in The Arena',
                 icon: PhosphorIconsRegular.arrowSquareOut,
                 block: true,
                 onTap: widget.onGoToArena,

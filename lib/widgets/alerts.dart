@@ -176,11 +176,11 @@ class _GavelAlertsState extends State<GavelAlerts> with WidgetsBindingObserver {
     final go = await _alert<String>(
       kicker: 'Starting now',
       title: 'Your debate is starting',
-      text: '“${d.motion}”\nThe room is open in The Arena, with you in your seat.',
+      text: '“${d.motion}”\nThe room is open in The Arena and your seat is kept for you. Accept to go in and take it.',
       actions: [
         Btn('Not now', kind: BtnKind.ghost, onTap: () => Navigator.pop(context)),
         Btn('Channel', kind: BtnKind.secondary, onTap: () => Navigator.pop(context, 'channel')),
-        Btn('Go to The Arena', onTap: () => Navigator.pop(context, 'arena')),
+        Btn('Accept', onTap: () => Navigator.pop(context, 'arena')),
       ],
     );
     if (!mounted) return;
