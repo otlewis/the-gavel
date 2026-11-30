@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'config.dart';
 import 'data/debates.dart';
+import 'data/links.dart';
 import 'data/profiles.dart';
 import 'data/safety.dart';
 import 'screens/choose_name_screen.dart';
@@ -18,6 +19,7 @@ Future<void> main() async {
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.dark);
   await Supabase.initialize(url: supabaseUrl, publishableKey: supabasePublishableKey);
+  Links.instance.start();
   runApp(const GavelApp());
 }
 

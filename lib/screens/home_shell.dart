@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/debates.dart';
+import '../data/links.dart';
 import '../push.dart';
 import '../theme.dart';
 import '../widgets/alerts.dart';
@@ -33,6 +34,22 @@ class _HomeShellState extends State<HomeShell> {
     super.initState();
     Debates.instance.watch();
     Push.instance.start();
+    Links.instance.tab.addListener(_openAsked);
+    _openAsked();
+  }
+
+  @override
+  void dispose() {
+    Links.instance.tab.removeListener(_openAsked);
+    super.dispose();
+  }
+
+  /// A link from The Arena asked for a tab (People or New debate).
+  void _openAsked() {
+    final t = Links.instance.tab.value;
+    if (t == null) return;
+    Links.instance.tab.value = null;
+    if (mounted) setState(() => _tab = t);
   }
 
   @override
