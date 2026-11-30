@@ -9,6 +9,7 @@ import '../config.dart';
 import '../data/channels.dart';
 import '../data/debates.dart';
 import '../data/profiles.dart';
+import '../push.dart';
 import '../screens/channel_screen.dart';
 import '../theme.dart';
 import 'paper.dart';
@@ -37,6 +38,7 @@ class _GavelAlertsState extends State<GavelAlerts> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     Debates.instance.changes.addListener(_check);
+    Push.instance.arrived.addListener(_check);
     _check();
   }
 
@@ -44,6 +46,7 @@ class _GavelAlertsState extends State<GavelAlerts> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     Debates.instance.changes.removeListener(_check);
+    Push.instance.arrived.removeListener(_check);
     super.dispose();
   }
 

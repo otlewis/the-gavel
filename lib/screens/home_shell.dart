@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/debates.dart';
+import '../push.dart';
 import '../theme.dart';
 import '../widgets/alerts.dart';
 import 'board_screen.dart';
@@ -31,6 +32,7 @@ class _HomeShellState extends State<HomeShell> {
   void initState() {
     super.initState();
     Debates.instance.watch();
+    Push.instance.start();
   }
 
   @override

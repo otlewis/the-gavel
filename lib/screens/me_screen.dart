@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../data/channels.dart';
 import '../data/debates.dart';
 import '../data/profiles.dart';
+import '../push.dart';
 import '../theme.dart';
 import '../widgets/paper.dart';
 import '../widgets/role_cards.dart';
@@ -89,6 +90,7 @@ class _MeScreenState extends State<MeScreen> {
 
   Future<void> _signOut() async {
     MyHelp.instance.forget();
+    await Push.instance.forget();
     await Supabase.instance.client.auth.signOut();
     if (mounted) Navigator.of(context).popUntil((r) => r.isFirst);
   }
