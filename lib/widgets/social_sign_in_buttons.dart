@@ -7,8 +7,8 @@ import '../data/social_sign_in.dart';
 import '../theme.dart';
 import 'paper.dart';
 
-/// "or", then Continue with Apple (iOS) and Continue with Google, styled as
-/// the Sign in button. Signing in swaps to the age gate in main.dart.
+/// "or", then round Apple (iOS) and Google icon buttons, outlined like the
+/// Sign in button. Signing in swaps to the age gate in main.dart.
 class SocialSignInButtons extends StatefulWidget {
   const SocialSignInButtons({super.key});
 
@@ -49,24 +49,69 @@ class _SocialSignInButtonsState extends State<SocialSignInButtons> {
         ],
       ),
       const SizedBox(height: 14),
-      if (SocialSignIn.appleOffered) ...[
-        Btn(
-          'Continue with Apple',
-          block: true,
-          icon: Icons.apple,
-          busy: _busy == 'Apple',
-          onTap: () => _go('Apple', SocialSignIn.apple),
-        ),
-        const SizedBox(height: 10),
-      ],
-      Btn(
-        'Continue with Google',
-        block: true,
-        leading: const SizedBox.square(dimension: 15, child: CustomPaint(painter: _GoogleG())),
-        busy: _busy == 'Google',
-        onTap: () => _go('Google', SocialSignIn.google),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (SocialSignIn.appleOffered) ...[
+            _RoundSignIn(
+              label: 'Continue with Apple',
+              icon: const Icon(Icons.apple, color: P.accent, size: 26),
+              busy: _busy == 'Apple',
+              onTap: () => _go('Apple', SocialSignIn.apple),
+            ),
+            const SizedBox(width: 20),
+          ],
+          _RoundSignIn(
+            label: 'Continue with Google',
+            icon: const SizedBox.square(dimension: 22, child: CustomPaint(painter: _GoogleG())),
+            busy: _busy == 'Google',
+            onTap: () => _go('Google', SocialSignIn.google),
+          ),
+        ],
       ),
     ],
+  );
+}
+
+/// A round icon button outlined like the Sign in button; [label] is its name
+/// for screen readers and its tooltip.
+class _RoundSignIn extends StatelessWidget {
+  final String label;
+  final Widget icon;
+  final bool busy;
+  final VoidCallback onTap;
+  const _RoundSignIn({required this.label, required this.icon, required this.busy, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: label,
+    child: Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: Material(
+        color: Colors.transparent,
+        shape: const CircleBorder(side: BorderSide(color: P.accent)),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: busy ? null : onTap,
+          splashColor: P.accent.withValues(alpha: 0.12),
+          highlightColor: P.accent.withValues(alpha: 0.08),
+          child: SizedBox.square(
+            dimension: 54,
+            child: Center(
+              child: busy
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 1.5, color: P.accent),
+                    )
+                  : icon,
+            ),
+          ),
+        ),
+      ),
+    ),
   );
 }
 
