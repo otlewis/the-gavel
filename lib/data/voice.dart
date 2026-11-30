@@ -69,9 +69,17 @@ class ChannelVoice extends ChangeNotifier {
   /// Taking or leaving a seat changes whether you may talk: ask again, and
   /// rejoin the call with the new permission.
   Future<void> refreshPermission() async {
+    // While the call is still being joined, the answer it gets is already the current one.
+    if (state != VoiceState.ready || talking) return;
     final now = await Channels.instance.canTalk(channelId).catchError((_) => canTalk);
-    if (now == canTalk || _gone) return;
-    await _room.disconnect();
+    if (now == canTalk || _gone || state != VoiceState.ready) return;
+    state = VoiceState.connecting;
+    _notify();
+    try {
+      await _room.disconnect();
+    } catch (e) {
+      debugPrint('gavel rejoin: $e');
+    }
     await connect();
   }
 
