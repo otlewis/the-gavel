@@ -64,6 +64,9 @@ class Btn extends StatelessWidget {
   final VoidCallback? onTap;
   final BtnKind kind;
   final IconData? icon;
+
+  /// Drawn in place of [icon], for a mark that isn't an icon (Google's G).
+  final Widget? leading;
   final bool block;
   final bool busy;
   final double height;
@@ -74,6 +77,7 @@ class Btn extends StatelessWidget {
     required this.onTap,
     this.kind = BtnKind.primary,
     this.icon,
+    this.leading,
     this.block = false,
     this.busy = false,
     this.height = 44,
@@ -110,9 +114,11 @@ class Btn extends StatelessWidget {
               children: [
                 if (busy)
                   SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 1.5, color: color))
+                else if (leading != null)
+                  leading!
                 else if (icon != null)
                   Icon(icon, size: 16, color: color),
-                if (busy || icon != null) const SizedBox(width: 6),
+                if (busy || icon != null || leading != null) const SizedBox(width: 6),
                 Flexible(
                   child: Text(
                     label,

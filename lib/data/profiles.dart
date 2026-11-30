@@ -62,6 +62,16 @@ class Profiles {
 
   /// Uploads a new profile picture (already shrunk to a JPEG) and points the
   /// profile at it. The version number makes phones fetch the new one.
+  /// Whether this account has a stand-in name and is asked to choose one.
+  Future<bool> needsName() async =>
+      (await _db.from('profiles').select('needs_name').eq('id', me!).single())['needs_name'] == true;
+
+  /// Sets the name people see. The server refuses one that isn't allowed.
+  Future<void> chooseName(String name) async {
+    await _db.from('profiles').update({'display_name': name}).eq('id', me!);
+    _cache.remove(me);
+  }
+
   Future<void> setAvatar(Uint8List jpeg) async {
     final path = '${me!}/avatar.jpg';
     final bucket = _db.storage.from('avatars');

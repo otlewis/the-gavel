@@ -8,6 +8,7 @@ import '../config.dart';
 import '../data/safety.dart';
 import '../theme.dart';
 import '../widgets/paper.dart';
+import '../widgets/social_sign_in_buttons.dart';
 import 'birth_date_screen.dart';
 import '../widgets/icons.dart';
 
@@ -239,6 +240,7 @@ class _AuthScreenState extends State<AuthScreen> {
       Btn('Forgot password?', kind: BtnKind.ghost, height: 40, onTap: () => _go(_Mode.forgot)),
       const SizedBox(height: 4),
       Btn('Sign in', block: true, busy: _busy, onTap: _signIn),
+      const SocialSignInButtons(),
       const SizedBox(height: 8),
       _switchLine('New here?', 'Create an account', _Mode.signUp),
       const SizedBox(height: 8),
@@ -297,6 +299,7 @@ class _AuthScreenState extends State<AuthScreen> {
       ),
       const SizedBox(height: 16),
       Btn('Create account', block: true, busy: _busy, onTap: _signUp),
+      const SocialSignInButtons(),
       const SizedBox(height: 10),
       Text.rich(
         TextSpan(

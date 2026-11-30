@@ -10,3 +10,9 @@ const arenaPlayStoreUrl = 'https://play.google.com/store/apps/details?id=com.the
 
 const termsUrl = 'https://thearenadtd.com/terms.html';
 const privacyUrl = 'https://thearenadtd.com/privacy.html';
+
+/// Sign in with Google: OAuth clients in the the-arena-dtd Google Cloud
+/// project (shared with The Arena). Supabase checks ID tokens against the web
+/// client; the iOS client is The Gavel's own.
+const googleWebClientId = '1060152155160-bi7bph644ebadmnch927ti5hmpram8so.apps.googleusercontent.com';
+const googleIosClientId = '1060152155160-sv7kmpi24ted1s0d09nbtpb56ef0qdb0.apps.googleusercontent.com';

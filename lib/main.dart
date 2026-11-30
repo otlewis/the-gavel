@@ -6,6 +6,7 @@ import 'config.dart';
 import 'data/debates.dart';
 import 'data/profiles.dart';
 import 'data/safety.dart';
+import 'screens/choose_name_screen.dart';
 import 'screens/auth_screen.dart';
 import 'screens/birth_date_screen.dart';
 import 'screens/home_shell.dart';
@@ -95,7 +96,36 @@ class _AgeGateState extends State<_AgeGate> {
         );
       }
       if (snap.data == null) return BirthDateScreen(onDone: () => setState(() => _age = _load()));
-      return const HomeShell();
+      return const _NameGate();
     },
   );
+}
+
+/// Past the age check: home, unless the account has a stand-in name (an Apple
+/// sign-in gives none), in which case it chooses one first.
+class _NameGate extends StatefulWidget {
+  const _NameGate();
+
+  @override
+  State<_NameGate> createState() => _NameGateState();
+}
+
+class _NameGateState extends State<_NameGate> {
+  var _ask = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Home shows meanwhile; if the question can't be asked now, it's asked next time.
+    Profiles.instance
+        .needsName()
+        .then((needs) {
+          if (needs && mounted) setState(() => _ask = true);
+        })
+        .catchError((_) {});
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      _ask ? ChooseNameScreen(onDone: () => setState(() => _ask = false)) : const HomeShell();
 }
