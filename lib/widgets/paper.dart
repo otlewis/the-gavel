@@ -370,6 +370,19 @@ class GavelMark extends StatelessWidget {
   );
 }
 
+/// A community role's mark, the ones The Arena uses: the moderator's shield
+/// (a picture, in its own colours) and the judge's gold gavel.
+class RoleIcon extends StatelessWidget {
+  final bool moderator;
+  final double size;
+  const RoleIcon({super.key, required this.moderator, this.size = 24});
+
+  @override
+  Widget build(BuildContext context) => moderator
+      ? Image.asset('assets/images/moderator_shield.png', width: size, height: size)
+      : Icon(Icons.gavel, size: size, color: const Color(0xFFFFC107));
+}
+
 /// A cream card with the hairline edge.
 class SurfaceCard extends StatelessWidget {
   final Widget child;

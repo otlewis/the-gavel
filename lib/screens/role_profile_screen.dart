@@ -372,7 +372,7 @@ class _RoleProfileScreenState extends State<RoleProfileScreen> {
                   const SizedBox(height: 6),
                   Row(
                     children: [
-                      Icon(_role.icon, size: 16, color: _role.ink),
+                      RoleIcon(moderator: _role == CommunityRole.moderator, size: 18),
                       const SizedBox(width: 6),
                       Text(
                         d == null ? 'NOT SIGNED UP' : _role.title.toUpperCase(),

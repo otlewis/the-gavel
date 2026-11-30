@@ -84,10 +84,14 @@ class _RoleCard extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(color: role.tint, borderRadius: BorderRadius.circular(P.radius)),
-            child: Icon(role.icon, size: 24, color: role.ink),
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: P.bg,
+              borderRadius: BorderRadius.circular(P.radius),
+              boxShadow: P.shadowSm,
+            ),
+            child: Center(child: RoleIcon(moderator: role == CommunityRole.moderator, size: 30)),
           ),
           const SizedBox(width: 12),
           Expanded(

@@ -147,10 +147,11 @@ class _BecomeRoleScreenState extends State<BecomeRoleScreen> {
                               width: 54,
                               height: 54,
                               decoration: BoxDecoration(
-                                color: _role.tint,
+                                color: P.bg,
                                 borderRadius: BorderRadius.circular(P.radiusLg),
+                                boxShadow: P.shadowSm,
                               ),
-                              child: Icon(_role.icon, size: 30, color: _role.ink),
+                              child: Center(child: RoleIcon(moderator: _moderator, size: 34)),
                             ),
                             const SizedBox(width: 14),
                             Expanded(
