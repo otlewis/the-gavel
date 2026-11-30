@@ -1,11 +1,9 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart';
 
-import '../config.dart';
+import '../data/arena_link.dart';
 import '../data/channels.dart';
 import '../data/debates.dart';
 import '../data/profiles.dart';
@@ -149,7 +147,7 @@ class _GavelAlertsState extends State<GavelAlerts> with WidgetsBindingObserver {
     final answer = await _alert<bool?>(
       kicker: 'Wanted in The Arena now',
       title: '${Profiles.instance.nameOf(i.inviter)} is asking you to $verb',
-      text: '“${i.topic}”\nThe room is open in The Arena. Accept to take the seat, then open The Arena to go in.',
+      text: '“${i.topic}”\nThe room is open in The Arena. Accept to go straight in and take the seat.',
       actions: [
         Btn('Later', kind: BtnKind.ghost, onTap: () => Navigator.pop(context)),
         Btn('Decline', kind: BtnKind.secondary, onTap: () => Navigator.pop(context, false)),
@@ -157,27 +155,20 @@ class _GavelAlertsState extends State<GavelAlerts> with WidgetsBindingObserver {
       ],
     );
     if (answer == null || !mounted) return;
-    try {
-      await Debates.instance.answerArenaInvite(i.id, answer);
-      if (!mounted) return;
-      if (!answer) return toast(context, 'Invite declined');
-      final go = await _alert<bool>(
-        kicker: 'You have the seat',
-        title: 'Open The Arena to go in',
-        text: 'You’re seated to $verb “${i.topic}”. The room is waiting for you in The Arena.',
-        actions: [
-          Btn('Not now', kind: BtnKind.ghost, onTap: () => Navigator.pop(context, false)),
-          Btn('Go to The Arena', onTap: () => Navigator.pop(context, true)),
-        ],
-      );
-      if (go == true) {
-        await launchUrl(
-          Uri.parse(Platform.isIOS ? arenaAppStoreUrl : arenaPlayStoreUrl),
-          mode: LaunchMode.externalApplication,
-        );
+    if (!answer) {
+      try {
+        await Debates.instance.answerArenaInvite(i.id, false);
+        if (mounted) toast(context, 'Invite declined');
+      } catch (e) {
+        if (mounted) toast(context, errorText(e), good: false);
       }
-    } catch (e) {
-      if (mounted) toast(context, errorText(e), good: false);
+      return;
+    }
+    // Accepting happens in The Arena, once it's open on this phone: the seat
+    // is never shown as taken while nobody is there yet.
+    if (!await openArena(invite: i.id) && mounted) {
+      toast(context, 'Install The Arena, then accept again to take the seat.', good: false);
+      _shownArena.remove(i.id);
     }
   }
 
@@ -194,10 +185,7 @@ class _GavelAlertsState extends State<GavelAlerts> with WidgetsBindingObserver {
     );
     if (!mounted) return;
     if (go == 'arena') {
-      await launchUrl(
-        Uri.parse(Platform.isIOS ? arenaAppStoreUrl : arenaPlayStoreUrl),
-        mode: LaunchMode.externalApplication,
-      );
+      await openArena(room: d.roomId);
     } else if (go == 'channel') {
       final id = await Channels.instance.forDebate(d.id).catchError((_) => null);
       if (id != null && mounted) {

@@ -1,10 +1,7 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:url_launcher/url_launcher.dart';
 
-import '../config.dart';
+import '../data/arena_link.dart';
 import '../data/channels.dart';
 import '../data/debates.dart';
 import '../data/profiles.dart';
@@ -134,10 +131,7 @@ class _ChannelScreenState extends State<ChannelScreen> {
       true;
 
   Future<void> _goToArena() async {
-    final store = Uri.parse(Platform.isIOS ? arenaAppStoreUrl : arenaPlayStoreUrl);
-    if (!await launchUrl(store, mode: LaunchMode.externalApplication) && mounted) {
-      toast(context, 'Open The Arena to join the room.', good: false);
-    }
+    await openArena(room: _debate?.roomId);
   }
 
   String _roleOf(String? person) {
