@@ -10,7 +10,6 @@ import '../widgets/lobby_bar.dart';
 import '../widgets/paper.dart';
 import 'channel_screen.dart';
 import 'me_screen.dart';
-import '../widgets/icons.dart';
 
 /// What a channel is called in lists and at the top of its screen.
 String channelName(ChannelKind kind, {Debate? debate, String? poolRole, String? other}) => switch (kind) {
@@ -155,15 +154,21 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
 
   Widget _row(ChannelRow c, {required bool live}) {
     final debate = _debates[c.debateId];
-    final (tileBg, tileFg) = switch (c.kind) {
-      ChannelKind.debate => (P.a900, P.a300),
-      ChannelKind.pool => (P.s900, P.s300),
-      ChannelKind.direct => (P.n800, P.n200),
-    };
-    final icon = switch (c.kind) {
-      ChannelKind.debate => PhosphorIconsRegular.scales,
-      ChannelKind.pool => PhosphorIconsRegular.gavel,
-      ChannelKind.direct => PhosphorIconsRegular.user,
+    // The same marks as everywhere else: the Arena's logo for a debate (where it
+    // will be held), the role's own mark for its channel, the person's picture.
+    final other = Profiles.instance.cached(c.other);
+    final Widget mark = switch (c.kind) {
+      ChannelKind.debate => ClipRRect(
+        borderRadius: BorderRadius.circular(P.radius - 1),
+        child: Image.asset('assets/images/arena-logo.png', width: 42, height: 42, fit: BoxFit.cover),
+      ),
+      ChannelKind.pool => RoleIcon(moderator: c.poolRole != 'judge', size: 26),
+      ChannelKind.direct => Avatar(
+        id: c.other ?? '',
+        initials: other?.initials ?? '?',
+        url: other?.avatarUrl,
+        size: 42,
+      ),
     };
     final side = debate != null
         ? '${debate.filled}/${debate.lobbySize} in lobby'
@@ -178,14 +183,15 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
             Container(
               width: 42,
               height: 42,
+              alignment: Alignment.center,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(P.radius),
-                gradient: live ? const LinearGradient(colors: [P.s800, P.a800]) : null,
-                color: live ? null : tileBg,
-                border: live ? Border.all(color: P.s600) : null,
+                shape: c.kind == ChannelKind.direct ? BoxShape.circle : BoxShape.rectangle,
+                borderRadius: c.kind == ChannelKind.direct ? null : BorderRadius.circular(P.radius),
+                color: P.bg,
+                border: live ? Border.all(color: P.scarlet, width: 1.5) : null,
                 boxShadow: live ? [BoxShadow(color: P.scarlet.withValues(alpha: 0.3), blurRadius: 14)] : P.shadowSm,
               ),
-              child: Icon(icon, size: 20, color: live ? P.s300 : tileFg),
+              child: mark,
             ),
             const SizedBox(width: 12),
             Expanded(
