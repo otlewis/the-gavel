@@ -17,6 +17,8 @@ abstract final class PhosphorIconsRegular {
   static const caretRight = IconData(0xe13a, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const clipboardText = IconData(0xe198, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const ear = IconData(0xe70c, fontFamily: 'PhosphorRegular', matchTextDirection: true);
+  static const eye = IconData(0xe220, fontFamily: 'PhosphorRegular', matchTextDirection: true);
+  static const eyeSlash = IconData(0xe224, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const envelopeSimple = IconData(0xe218, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const gavel = IconData(0xea32, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const info = IconData(0xe2ce, fontFamily: 'PhosphorRegular', matchTextDirection: true);

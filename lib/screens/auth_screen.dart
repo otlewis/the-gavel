@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -29,6 +30,7 @@ class _AuthScreenState extends State<AuthScreen> {
   var _mode = _Mode.signIn;
   var _tried = false;
   var _busy = false;
+  var _hidden = true;
   DateTime? _birth;
 
   GoTrueClient get _auth => Supabase.instance.client.auth;
@@ -67,7 +69,21 @@ class _AuthScreenState extends State<AuthScreen> {
 
   Future<void> _signIn() async {
     if (_emailBad || _passwordBad) return setState(() => _tried = true);
-    await _run(() => _auth.signInWithPassword(email: _email.text.trim(), password: _password.text));
+    await _run(() async {
+      try {
+        await _auth.signInWithPassword(email: _email.text.trim(), password: _password.text);
+        TextInput.finishAutofillContext();
+      } on AuthException catch (e) {
+        if (e.code != 'invalid_credentials') rethrow;
+        if (mounted) {
+          toast(
+            context,
+            "That email and password don't match. It's the same password as The Arena. Tap Forgot password to set a new one.",
+            good: false,
+          );
+        }
+      }
+    });
   }
 
   Future<void> _signUp() async {
@@ -85,10 +101,15 @@ class _AuthScreenState extends State<AuthScreen> {
         password: _password.text,
         data: {'display_name': _name.text.trim(), 'birth_date': isoDay(_birth!)},
       );
-      if (res.session == null && mounted) {
+      if (!mounted || res.session != null) return;
+      // An email that already has an account (from The Arena or here) comes
+      // back with no identities, and no email is sent: say so.
+      if (res.user?.identities?.isEmpty ?? false) {
+        toast(context, 'That email already has an account. Sign in with your Arena password.', good: false);
+      } else {
         toast(context, 'Check your email to confirm your account, then sign in.');
-        _go(_Mode.signIn);
       }
+      _go(_Mode.signIn);
     });
   }
 
@@ -119,12 +140,14 @@ class _AuthScreenState extends State<AuthScreen> {
       child: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
-          child: switch (_mode) {
-            _Mode.signIn => _signInView(),
-            _Mode.signUp => _signUpView(),
-            _Mode.forgot => _forgotView(),
-            _Mode.sent => _sentView(),
-          },
+          child: AutofillGroup(
+            child: switch (_mode) {
+              _Mode.signIn => _signInView(),
+              _Mode.signUp => _signUpView(),
+              _Mode.forgot => _forgotView(),
+              _Mode.sent => _sentView(),
+            },
+          ),
         ),
       ),
     ),
@@ -163,9 +186,19 @@ class _AuthScreenState extends State<AuthScreen> {
       children: [
         TextField(
           controller: _password,
-          obscureText: true,
+          obscureText: _hidden,
+          autocorrect: false,
+          enableSuggestions: false,
+          autofillHints: [_mode == _Mode.signIn ? AutofillHints.password : AutofillHints.newPassword],
           style: body(14),
-          decoration: InputDecoration(hintText: hint),
+          decoration: InputDecoration(
+            hintText: hint,
+            suffixIcon: IconButton(
+              onPressed: () => setState(() => _hidden = !_hidden),
+              tooltip: _hidden ? 'Show password' : 'Hide password',
+              icon: Icon(_hidden ? PhosphorIconsRegular.eye : PhosphorIconsRegular.eyeSlash, size: 18, color: P.n400),
+            ),
+          ),
           onChanged: (_) => _tried ? setState(() {}) : null,
           onSubmitted: (_) => _mode == _Mode.signIn ? _signIn() : null,
         ),
