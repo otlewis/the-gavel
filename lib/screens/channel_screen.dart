@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -16,6 +15,7 @@ import '../widgets/paper.dart';
 import '../widgets/ptt_button.dart';
 import '../widgets/seat_card.dart';
 import 'channels_screen.dart';
+import '../widgets/icons.dart';
 
 /// A push-to-talk channel: the debate and its seats (if it has one), who has
 /// spoken, and the button. Opening it joins the channel's live call, so you

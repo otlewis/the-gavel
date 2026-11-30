@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../data/channels.dart';
 import '../data/profiles.dart';
 import '../theme.dart';
 import 'paper.dart';
+import 'icons.dart';
 
 /// One line of a channel: a note from The Gavel, or "who spoke, how long".
 class ChirpLine extends StatelessWidget {

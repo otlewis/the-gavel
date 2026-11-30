@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../data/channels.dart';
 import '../data/debates.dart';
@@ -11,6 +10,7 @@ import '../widgets/lobby_bar.dart';
 import '../widgets/paper.dart';
 import 'channel_screen.dart';
 import 'me_screen.dart';
+import '../widgets/icons.dart';
 
 /// What a channel is called in lists and at the top of its screen.
 String channelName(ChannelKind kind, {Debate? debate, String? poolRole, String? other}) => switch (kind) {

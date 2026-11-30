@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../data/channels.dart';
@@ -9,6 +8,7 @@ import '../theme.dart';
 import '../widgets/paper.dart';
 import '../widgets/sign_up_chips.dart';
 import 'channel_screen.dart';
+import '../widgets/icons.dart';
 
 /// Your own page: what you've signed up to do, when you're free, invites
 /// waiting for an answer, and the debates you host or sit in.

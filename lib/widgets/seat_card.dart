@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../data/debates.dart';
 import '../data/profiles.dart';
 import '../theme.dart';
 import 'paper.dart';
+import 'icons.dart';
 
 /// The debate at the top of its channel: format, time, motion, and a circle
 /// for every seat. Tap an empty one to take it, your own to give it up.

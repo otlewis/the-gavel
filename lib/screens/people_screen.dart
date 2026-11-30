@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../data/people.dart';
 import '../data/profiles.dart';
@@ -8,6 +7,7 @@ import '../widgets/paper.dart';
 import '../widgets/sign_up_chips.dart';
 import 'me_screen.dart';
 import 'person_screen.dart';
+import '../widgets/icons.dart';
 
 /// Everyone signed up to moderate or judge, and your own sign-up.
 class PeopleScreen extends StatefulWidget {

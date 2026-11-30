@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../data/debates.dart';
 import '../theme.dart';
@@ -7,6 +6,7 @@ import 'board_screen.dart';
 import 'channels_screen.dart';
 import 'create_screen.dart';
 import 'people_screen.dart';
+import '../widgets/icons.dart';
 
 /// The four tabs: Channels, Board, People, New debate.
 class HomeShell extends StatefulWidget {

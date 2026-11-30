@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../data/channels.dart';
 import '../data/debates.dart';
@@ -8,6 +7,7 @@ import '../theme.dart';
 import '../widgets/lobby_bar.dart';
 import '../widgets/paper.dart';
 import 'channel_screen.dart';
+import '../widgets/icons.dart';
 
 enum _Filter { all, moderator, judges }
 

@@ -1,6 +1,5 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -9,6 +8,7 @@ import '../data/safety.dart';
 import '../theme.dart';
 import '../widgets/paper.dart';
 import 'birth_date_screen.dart';
+import '../widgets/icons.dart';
 
 enum _Mode { signIn, signUp, forgot, sent }
 

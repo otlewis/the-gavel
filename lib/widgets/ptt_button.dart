@@ -3,12 +3,12 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../data/profiles.dart';
 import '../data/voice.dart';
 import '../theme.dart';
 import 'paper.dart';
+import 'icons.dart';
 
 /// The big hold-to-talk button and the line above it saying what's going on.
 class PttPanel extends StatefulWidget {

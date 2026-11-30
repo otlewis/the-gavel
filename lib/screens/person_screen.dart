@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../data/channels.dart';
 import '../data/debates.dart';
@@ -9,6 +8,7 @@ import '../theme.dart';
 import '../widgets/paper.dart';
 import '../widgets/sign_up_chips.dart';
 import 'channel_screen.dart';
+import '../widgets/icons.dart';
 
 /// A moderator or judge: what they've done (counted by The Arena), when
 /// they're free, and a way to invite them or talk.
