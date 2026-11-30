@@ -33,6 +33,7 @@ class Push {
       if (Firebase.apps.isEmpty) await Firebase.initializeApp(options: options);
       final messaging = FirebaseMessaging.instance;
       final asked = await messaging.requestPermission();
+      debugPrint('gavel push: permission ${asked.authorizationStatus.name}');
       if (asked.authorizationStatus == AuthorizationStatus.denied) return;
       _subs
         ..add(FirebaseMessaging.onMessage.listen((_) => arrived.value++))
@@ -49,12 +50,16 @@ class Push {
           ready = await messaging.getAPNSToken() != null;
           if (!ready) await Future<void>.delayed(const Duration(milliseconds: 500));
         }
-        if (!ready) return;
+        if (!ready) {
+          debugPrint('gavel push: Apple has not given this phone its address yet');
+          return;
+        }
       }
       // Signed out while waiting: this phone is no longer theirs to register.
       if (!_started) return;
       // ignore: deprecated_member_use
       final token = await messaging.getToken();
+      debugPrint('gavel push: token ${token == null ? 'missing' : 'received'}');
       if (token != null && _started) await _register(token);
     } catch (e) {
       debugPrint('gavel push: $e');
