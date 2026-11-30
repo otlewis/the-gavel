@@ -374,15 +374,27 @@ class _NextUp extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 10),
+                  // Where it will be held: The Arena's own mark.
                   Transform.rotate(
                     angle: 0.087,
                     child: Container(
-                      width: 70,
-                      padding: const EdgeInsets.fromLTRB(4, 4, 4, 12),
+                      width: 78,
+                      padding: const EdgeInsets.fromLTRB(4, 4, 4, 3),
                       decoration: const BoxDecoration(color: P.surface, boxShadow: P.shadowSm),
-                      child: AspectRatio(
-                        aspectRatio: 1,
-                        child: Image.asset('assets/images/gavel-icon.png', fit: BoxFit.cover),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          AspectRatio(
+                            aspectRatio: 1,
+                            child: Image.asset(
+                              'assets/images/arena-logo.png',
+                              fit: BoxFit.cover,
+                              semanticLabel: 'Held in The Arena',
+                            ),
+                          ),
+                          const SizedBox(height: 3),
+                          Text('IN THE ARENA', style: mono(7.5, color: P.n300, spacing: 0.6)),
+                        ],
                       ),
                     ),
                   ),

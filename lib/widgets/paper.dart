@@ -344,7 +344,7 @@ class BrandHeader extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(children: [const GavelMark(size: 32), const SizedBox(width: 8), const Kicker('The Gavel')]),
+            Row(children: [const GavelMark(size: 52), const SizedBox(width: 8), const Kicker('The Gavel')]),
             const SizedBox(height: 4),
             Text(title, style: heading(25)),
           ],
@@ -355,22 +355,18 @@ class BrandHeader extends StatelessWidget {
   );
 }
 
+/// The Gavel's shield.
 class GavelMark extends StatelessWidget {
   final double size;
-  const GavelMark({super.key, this.size = 32});
+  const GavelMark({super.key, this.size = 48});
 
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) => Image.asset(
+    'assets/images/gavel-icon.png',
     width: size,
     height: size,
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(P.radius),
-      boxShadow: [
-        const BoxShadow(color: P.a800, spreadRadius: 1),
-        BoxShadow(color: P.scarlet.withValues(alpha: 0.3), blurRadius: 14),
-      ],
-      image: const DecorationImage(image: AssetImage('assets/images/gavel-icon.png'), fit: BoxFit.cover),
-    ),
+    fit: BoxFit.contain,
+    semanticLabel: 'The Gavel',
   );
 }
 

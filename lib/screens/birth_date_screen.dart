@@ -75,7 +75,7 @@ class _BirthDateScreenState extends State<BirthDateScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const GavelMark(size: 48),
+              const GavelMark(size: 72),
               const SizedBox(height: 14),
               Text('One more thing', style: heading(25)),
               const SizedBox(height: 4),

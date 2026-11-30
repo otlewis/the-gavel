@@ -232,7 +232,7 @@ class _AuthScreenState extends State<AuthScreen> {
     children: [
       _back(),
       const SizedBox(height: 8),
-      const GavelMark(size: 48),
+      const GavelMark(size: 72),
       const SizedBox(height: 14),
       Text('Create your account', style: heading(25)),
       const SizedBox(height: 4),
@@ -321,7 +321,7 @@ class _AuthScreenState extends State<AuthScreen> {
     children: [
       _back(),
       const SizedBox(height: 8),
-      const GavelMark(size: 48),
+      const GavelMark(size: 72),
       const SizedBox(height: 14),
       Text('Reset your password', style: heading(25)),
       const SizedBox(height: 4),
