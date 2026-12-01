@@ -76,10 +76,11 @@ class _SeatCardState extends State<SeatCard> {
             ),
           ] else if (d.status != 'open') ...[
             const SizedBox(height: 8),
-            Text(
-              d.status == 'cancelled' ? 'The host cancelled this debate.' : 'The start time passed without a room.',
-              style: body(13, color: P.s300),
-            ),
+            Text(switch (d.status) {
+              'cancelled' => 'The host cancelled this debate.',
+              'finished' => 'This debate is over.',
+              _ => 'The start time passed without a room.',
+            }, style: body(13, color: P.s300)),
           ],
           if (_open && d.open) ...[
             const SizedBox(height: 10),

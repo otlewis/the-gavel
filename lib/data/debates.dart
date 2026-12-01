@@ -231,6 +231,18 @@ class Debates {
   Future<void> removeFromSeat(String debate, String person) =>
       _db.rpc('gavel_remove_from_seat', params: {'debate': debate, 'person': person});
   Future<void> cancel(String debate) => _db.rpc('gavel_cancel_debate', params: {'debate': debate});
+
+  /// Super mods only: removes [debate] with its seats and channel.
+  Future<void> delete(String debate) => _db.rpc('gavel_delete_debate', params: {'debate': debate});
+
+  /// Whether you're a super mod (who can delete any debate). Asked once.
+  Future<bool> amSuperMod() => _superMod ??= () async {
+    final me = Profiles.instance.me;
+    if (me == null) return false;
+    final row = await _db.from('super_mods').select('user_id').eq('user_id', me).maybeSingle();
+    return row != null;
+  }();
+  Future<bool>? _superMod;
   Future<String> openRoom(String debate) async =>
       await _db.rpc('gavel_open_room', params: {'debate': debate}) as String;
 

@@ -23,12 +23,16 @@ class _BoardScreenState extends State<BoardScreen> {
   List<Debate>? _debates;
   Object? _error;
   var _filter = _Filter.all;
+  var _superMod = false;
 
   @override
   void initState() {
     super.initState();
     _load();
     Debates.instance.changes.addListener(_load);
+    Debates.instance.amSuperMod().then((yes) {
+      if (mounted && yes) setState(() => _superMod = true);
+    }, onError: (_) {});
   }
 
   @override
@@ -56,6 +60,34 @@ class _BoardScreenState extends State<BoardScreen> {
       final id = await Channels.instance.forDebate(d.id);
       if (id == null || !mounted) return;
       await Navigator.of(context).push(MaterialPageRoute(builder: (_) => ChannelScreen(channelId: id)));
+    } catch (e) {
+      if (mounted) toast(context, errorText(e), good: false);
+    }
+  }
+
+  Future<void> _delete(Debate d) async {
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: P.surface,
+        title: Text('Delete this debate?', style: heading(18)),
+        content: Text(
+          d.open
+              ? 'It comes off the board for everyone, and the host and everyone seated are told.'
+              : 'It comes off the board for everyone.',
+          style: body(14, color: P.n500),
+        ),
+        actions: [
+          Btn('Not now', kind: BtnKind.ghost, onTap: () => Navigator.pop(ctx, false)),
+          Btn('Delete', onTap: () => Navigator.pop(ctx, true)),
+        ],
+      ),
+    );
+    if (sure != true) return;
+    try {
+      await Debates.instance.delete(d.id);
+      if (mounted) toast(context, 'Debate deleted');
+      _load();
     } catch (e) {
       if (mounted) toast(context, errorText(e), good: false);
     }
@@ -169,9 +201,17 @@ class _BoardScreenState extends State<BoardScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  '${d.style.label} · ${whenLabel(d.startsAt)}'.toUpperCase(),
-                  style: mono(10, color: P.accent, spacing: 1),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${d.style.label} · ${whenLabel(d.startsAt)}'.toUpperCase(),
+                        style: mono(10, color: P.accent, spacing: 1),
+                      ),
+                    ),
+                    if (_superMod)
+                      IconBtn(PhosphorIconsRegular.trash, tooltip: 'Delete this debate', onTap: () => _delete(d)),
+                  ],
                 ),
                 const SizedBox(height: 8),
                 Text(d.motion, style: heading(16).copyWith(height: 1.3)),

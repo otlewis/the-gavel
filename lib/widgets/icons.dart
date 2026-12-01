@@ -26,6 +26,7 @@ abstract final class PhosphorIconsRegular {
   static const plus = IconData(0xe3d4, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const plusCircle = IconData(0xe3d6, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const scales = IconData(0xe750, fontFamily: 'PhosphorRegular', matchTextDirection: true);
+  static const trash = IconData(0xe4a6, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const signOut = IconData(0xe42a, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const user = IconData(0xe4c2, fontFamily: 'PhosphorRegular', matchTextDirection: true);
   static const userCircle = IconData(0xe4c4, fontFamily: 'PhosphorRegular', matchTextDirection: true);
